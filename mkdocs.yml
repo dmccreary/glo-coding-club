@@ -9,16 +9,17 @@ site_author: 'Dan McCreary'
 site_url: 'https://dmccreary.github.io/glo-coding-club/'
 
 # Hooks — runs local Python before/after page processing.
-# `plugins/social_override.py` injects og:title, og:description, og:image,
-# og:type, og:url, and twitter:* meta tags on every page using each page's
-# frontmatter `title:` / `description:` / `image:` (falling back to the site-
-# wide values and `img/cover.png`). This is the Cairo-free path to social-
-# media previews — works without `pip install "mkdocs-material[imaging]"`.
-# If the `social` plugin below is ever enabled, the same hook also rewrites
-# its auto-generated `/assets/images/social/...` URLs to point at the
-# declared cover image. Verify the result with `bk-check-social-cover`.
+# This book builds with both MkDocs and Zensical; Zensical never loads
+# `hooks:` at all, so hooks here must be MkDocs-only conveniences, not
+# load-bearing features. Social-preview meta tags (og:image / twitter:image,
+# driven by a page's `image:` frontmatter) used to be injected by a
+# `plugins/social_override.py` hook; that logic now lives in
+# `overrides/main.html` (a theme override that works on both builders) and
+# the old hook has been removed. `hooks/mkdocs_serve_warning.py` is the one
+# remaining hook: it warns when this book is previewed with `mkdocs serve`
+# instead of `zensical serve`.
 hooks:
-  - plugins/social_override.py
+  - hooks/mkdocs_serve_warning.py
 
 # Repository
 repo_name: 'GitHub Repo'
@@ -44,6 +45,7 @@ nav:
   - Appendices:
       - List of Appendices: appendices/index.md
       - List of Websites: appendices/list-of-websites.md
+      - List of Kits: appendices/list-of-kits.md
 
   - Learning Graph:
       - Introduction: learning-graph/index.md
@@ -57,12 +59,15 @@ nav:
   - MicroSims:
       - List of MicroSims: sims/index.md
 
+  - Resources: resources.md
   - License: license.md
   - Contact: contact.md
 
 # Theme configuration
 theme:
   name: material
+  variant: classic
+  custom_dir: overrides
   logo: img/glo-logo-white.png
   # favicon: img/favicon.ico
   # Font and palette matched to https://www.groveslearning.org/ (Poppins,
@@ -143,11 +148,6 @@ exclude_docs: |
   **/image-prompts*.md
   **/cover-prompt.md
   **/TODO.md
-
-# Rebuild on changes during `mkdocs serve`
-watch:
-  - docs
-  - mkdocs.yml
 
 # Extra
 extra:
