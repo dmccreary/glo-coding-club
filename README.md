@@ -2,6 +2,7 @@
 
 [![MkDocs](https://img.shields.io/badge/Made%20with-MkDocs-526CFE?logo=materialformkdocs)](https://www.mkdocs.org/)
 [![Material for MkDocs](https://img.shields.io/badge/Material%20for%20MkDocs-526CFE?logo=materialformkdocs)](https://squidfunk.github.io/mkdocs-material/)
+[![Zensical](https://img.shields.io/badge/Also%20builds%20with-Zensical-1a1a2e)](https://zensical.org)
 [![GitHub Pages](https://img.shields.io/badge/View%20on-GitHub%20Pages-blue?logo=github)](https://dmccreary.github.io/glo-coding-club/)
 [![Claude Code](https://img.shields.io/badge/Built%20with-Claude%20Code-DA7857?logo=anthropic)](https://claude.ai/code)
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
@@ -14,7 +15,7 @@ Visit the site at: [https://dmccreary.github.io/glo-coding-club/](https://dmccre
 
 GLO Coding Club is the companion website for the Groves Learning Organization (GLO) Coding Club, an interactive textbook for learning coding through creative projects. It is designed for club members learning to code through hands-on activities in Scratch, Turtle Graphics, Python, and build-your-own projects.
 
-The site is built with MkDocs Material and will incorporate interactive MicroSims (p5.js simulations), a learning graph of coding concepts, and project write-ups as the club's curriculum develops. It also covers club logistics — meeting times, sample projects, volunteering, and background check requirements.
+The site is built with MkDocs Material (it also builds with [Zensical](https://zensical.org), the Rust-based successor to MkDocs from the same team) and will incorporate interactive MicroSims (p5.js simulations), a learning graph of coding concepts, and project write-ups as the club's curriculum develops. It also covers club logistics — meeting times, sample projects, volunteering, and background check requirements.
 
 The site is currently in an early scaffolding stage: front matter and navigation are in place, and chapter content, MicroSims, and the learning graph are being built out incrementally.
 
@@ -34,6 +35,7 @@ This project uses MkDocs with the Material theme:
 ```bash
 pip install mkdocs
 pip install mkdocs-material
+pip install zensical           # the new one
 ```
 
 ### Build and Serve Locally
@@ -42,12 +44,14 @@ Build the site:
 
 ```bash
 mkdocs build
+# or: zensical build -s
 ```
 
 Serve locally for development (with live reload):
 
 ```bash
 mkdocs serve
+# or: zensical serve
 ```
 
 Open your browser to `http://localhost:8000`
@@ -115,6 +119,7 @@ This project is built on the shoulders of giants in the open source community:
 
 - **[MkDocs](https://www.mkdocs.org/)** — Static site generator optimized for project documentation
 - **[Material for MkDocs](https://squidfunk.github.io/mkdocs-material/)** — Beautiful, responsive theme
+- **[Zensical](https://zensical.org)** — the Rust-based successor to MkDocs, built by the Material for MkDocs team, which this project also builds with
 - **[p5.js](https://p5js.org/)** — Creative coding library from NYU ITP
 - **[Claude AI](https://claude.ai)** by Anthropic — AI-assisted content generation
 
